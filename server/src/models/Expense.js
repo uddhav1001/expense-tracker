@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
 
-const CATEGORIES = ['Food', 'Transport', 'Rent', 'Shopping', 'Health', 'Entertainment', 'Other'];
+const CATEGORIES = ['Food', 'Transport', 'Rent', 'Shopping', 'Health', 'Education', 'Entertainment', 'Other'];
 
 const expenseSchema = new mongoose.Schema(
   {

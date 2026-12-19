@@ -28,4 +28,4 @@ export const api = {
   remove: (id) => request(`${BASE}/${id}`, { method: 'DELETE' }),
 };
 
-export const CATEGORIES = ['Food', 'Transport', 'Rent', 'Shopping', 'Health', 'Entertainment', 'Other'];
+export const CATEGORIES = ['Food', 'Transport', 'Rent', 'Shopping', 'Health', 'Education', 'Entertainment', 'Other'];

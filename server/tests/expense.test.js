@@ -41,12 +41,32 @@ describe('Expense API', () => {
     expect(res.status).toBe(400);
   });
 
+  test('creates an expense with the Education category', async () => {
+    const res = await request(app).post('/api/expenses').send({ ...valid, category: 'Education' });
+    expect(res.status).toBe(201);
+    expect(res.body.category).toBe('Education');
+  });
+
   test('lists and filters by month', async () => {
     await Expense.create([valid, { ...valid, title: 'Old', date: '2026-01-05' }]);
     const res = await request(app).get('/api/expenses?month=2026-12');
     expect(res.status).toBe(200);
     expect(res.body.total).toBe(1);
     expect(res.body.data[0].title).toBe('Lunch');
+  });
+
+  test('filters expenses by category', async () => {
+    await Expense.create([
+      valid,
+      { ...valid, title: 'Bus fare', category: 'Transport', amount: 50 },
+      { ...valid, title: 'Textbooks', category: 'Education', amount: 900 },
+    ]);
+
+    const res = await request(app).get('/api/expenses?category=Education');
+
+    expect(res.status).toBe(200);
+    expect(res.body.total).toBe(1);
+    expect(res.body.data[0].title).toBe('Textbooks');
   });
 
   test('rejects malformed month filter', async () => {
