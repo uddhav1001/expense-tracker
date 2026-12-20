@@ -71,14 +71,14 @@ cd server && npm test
 
 ## AI Development Experience (Code0)
 
-I installed the Code0 VS Code extension and used it directly inside `C:\expense-tracker` as an AI coding assistant for codebase exploration, feature implementation, test authoring, and code review. Rather than blindly accepting suggestions, I verified each explanation against the source files, tested UI changes in the running app, and ran the Jest test suite after edits.
+I used the Code0 VS Code extension while building and checking this project. It helped me understand how the frontend and backend connect, add a small feature, write extra tests, and review error handling. After each step, I read the code myself and tested the changes in the browser and with Jest.
 
 ### Specific Tasks Performed with Code0
 
 | # | Task | How Code0 helped | What I verified myself | Outcome |
 |---|---|---|---|---|
-| 1 | Explain project structure & trace "Add expense" flow | Mapped the full request path from `client/src/components/ExpenseForm.jsx` and `client/src/api.js` through the Vite `/api` proxy to `expenseRoutes.js`, `expenseController.js`, and `Expense.js`. | Opened the referenced files and traced the form submit payload, Mongoose validation, and response handling. | Clear end-to-end understanding of the MERN data flow. |
-| 2 | Explain MongoDB aggregation in `getSummary` | Broke down the aggregation pipeline stages (`$match` by month date range, `$group` by `category` with `$sum`, and `$sort`). | Checked `getSummary` in `server/src/controllers/expenseController.js` and compared output against UI summary totals. | Confirmed how category totals are computed server-side. |
-| 3 | Add `Education` expense category | Identified both places defining allowed categories (`server/src/models/Expense.js` enum and `client/src/api.js` `CATEGORIES` array) and added `Education`. | Tested creating and filtering `Education` expenses in the UI and checked database persistence. | `Education` category works end-to-end in UI, API, and schema validation. |
-| 4 | Write Jest tests for category creation & filtering | Added test cases in `server/tests/expense.test.js` for creating an `Education` expense and filtering `GET /api/expenses?category=Education`. | Ran `cd server && npm test` and inspected assertions and status codes. | Automated test coverage expanded and passing. |
-| 5 | Review `errorHandler.js` for improvements | Reviewed `server/src/middleware/errorHandler.js` for Mongoose `ValidationError`, `CastError` (invalid ObjectId), and fallback 500 handling. | Verified validation and invalid-ID error responses in the UI error states and API tests. | Confirmed consistent, user-friendly JSON error responses. |
+| 1 | Understand project structure & "Add expense" flow | Showed how submitting the form in `ExpenseForm.jsx` goes through `api.js`, the Vite proxy, `expenseRoutes.js`, `expenseController.js`, and `Expense.js`. | Opened each file and checked the request payload and response. | Understood how data moves from React to MongoDB. |
+| 2 | Understand `getSummary` aggregation | Explained the MongoDB aggregation steps (`$match` for the selected month, `$group` by category with `$sum`, and `$sort`). | Checked `getSummary` in `expenseController.js` and compared it with the summary shown in the UI. | Understood how category totals are calculated. |
+| 3 | Add `Education` category | Pointed out both places where categories are listed (`Expense.js` on the server and `api.js` on the client) and added `Education`. | Added an `Education` expense in the UI and filtered by it. | New category works in both UI and API. |
+| 4 | Add Jest tests for category | Helped write tests in `expense.test.js` for creating an `Education` expense and filtering by `category=Education`. | Ran `cd server && npm test` and checked the test assertions. | Tests pass for the new category and filter. |
+| 5 | Review `errorHandler.js` | Checked how `ValidationError`, `CastError` (bad ID), and 500 errors are handled. | Tested invalid inputs and bad IDs in the UI and API tests. | Confirmed clean error messages are returned. |
